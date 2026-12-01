@@ -1,8 +1,8 @@
 {
-  "latest_version": "3.6.5",
-  "version_name": "VER 3.6.5 · 高级A+双引擎极速版",
-  "update_time": "2026-11-21",
-  "new_version_url": "https://share.gemini.google/qHxozwxt4g02",
-  "release_notes": "1、图片设计师新增更加适合高级A+的单独高级A+设计",
+  "latest_version": "3.7.1",
+  "version_name": "VER 3.7.1 · 圣诞狂欢双引擎版",
+  "update_time": "2026-12-01",
+  "new_version_url": "https://share.gemini.google/KOC1G2QbaiXb",
+  "release_notes": "1、新增批量导入和创建高级A+的功能   2、高级A+设计优化",
   "mandatory": false
 }
