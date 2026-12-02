@@ -1,8 +1,8 @@
 {
-  "latest_version": "3.7.2",
-  "version_name": "VER 3.7.2 · 圣诞狂欢双引擎版",
+  "latest_version": "3.7.3",
+  "version_name": "VER 3.7.3 · 圣诞狂欢双引擎版",
   "update_time": "2026-12-02",
-  "new_version_url": "https://share.gemini.google/YfG8uN4iZL1q",
-  "release_notes": "1、新增批量导入和创建高级A+的功能   2、高级A+设计优化",
+  "new_version_url": "https://share.gemini.google/WXy4C7T301mf",
+  "release_notes": "1、新增批量导入和创建高级A+的功能   2、高级A+设计优化   3、新增广告违禁词与商标符号自动合规清洗",
   "mandatory": false
 }
