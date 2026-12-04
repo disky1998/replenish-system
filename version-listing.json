@@ -1,8 +1,8 @@
 {
-  "latest_version": "3.7.5",
-  "version_name": "VER 3.7.5 · 圣诞狂欢双引擎版",
-  "update_time": "2026-12-03",
-  "new_version_url": "https://share.gemini.google/qUAVkgJkv5f6",
-  "release_notes": "A+上传表图传失败可重试",
+  "latest_version": "3.7.7",
+  "version_name": "VER 3.7.7 · 圣诞狂欢双引擎版",
+  "update_time": "2026-12-04",
+  "new_version_url": "https://share.gemini.google/t5jmDkcLRKaP",
+  "release_notes": "1、A+与高级A+上传表升级为6~8路多Key并发随机图传与轻量压缩提速，大幅缩短导出等待；\n2、延续并优化图传失败留窗一键补传重试机制，避免重复上传已成功图片。",
   "mandatory": false
 }
