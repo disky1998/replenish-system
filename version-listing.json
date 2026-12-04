@@ -1,8 +1,8 @@
 {
-  "latest_version": "3.7.7",
-  "version_name": "VER 3.7.7 · 圣诞狂欢双引擎版",
+  "latest_version": "3.7.8",
+  "version_name": "VER 3.7.8 · 圣诞狂欢双引擎版",
   "update_time": "2026-12-04",
-  "new_version_url": "https://share.gemini.google/t5jmDkcLRKaP",
-  "release_notes": "1、A+与高级A+上传表升级为6~8路多Key并发随机图传与轻量压缩提速，大幅缩短导出等待；\n2、延续并优化图传失败留窗一键补传重试机制，避免重复上传已成功图片。",
+  "new_version_url": "https://share.gemini.google/1qBT4qNVIUqB",
+  "release_notes": "1、图床 Key 池扩容至 37 个独立 Key，并接入限流 10 分钟冷却与快速熔断防卡死机制；\n2、A+ 与高级 A+ 上传表调整为 4~6 路多 Key 随机并发图传与轻量压缩，兼顾上传速度与抗限流稳定性；\n3、延续并优化图传失败留窗一键补传重试机制，不重复上传已成功图片。",
   "mandatory": false
 }
