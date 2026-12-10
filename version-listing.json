@@ -1,8 +1,8 @@
 {
-  "latest_version": "3.8.2",
-  "version_name": "VER 3.8.2 · 圣诞狂欢双引擎版",
-  "update_time": "2026-12-09",
-  "new_version_url": "https://share.gemini.google/XXQ7O3xpejOg",
-  "release_notes": "1、下载A+上传表改成A+上传压缩包。不再占用图片上传的空间\n2、图片上传链接功能修复",
+  "latest_version": "3.8.4",
+  "version_name": "VER 3.8.4 · 圣诞狂欢双引擎版",
+  "update_time": "2026-12-10",
+  "new_version_url": "https://share.gemini.google/TDCDdja3Co3t",
+  "release_notes": "1、修复了高级A+的品牌徽章问题",
   "mandatory": false
 }
