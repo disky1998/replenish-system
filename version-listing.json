@@ -1,8 +1,8 @@
 {
-  "latest_version": "3.8.4",
-  "version_name": "VER 3.8.4 · 圣诞狂欢双引擎版",
-  "update_time": "2026-12-10",
-  "new_version_url": "https://share.gemini.google/TDCDdja3Co3t",
-  "release_notes": "1、修复了高级A+的品牌徽章问题",
+  "latest_version": "3.8.5",
+  "version_name": "VER 3.8.5 · 圣诞狂欢双引擎版",
+  "update_time": "2026-12-15",
+  "new_version_url": "https://share.gemini.google/pnaivR9e4Kp1",
+  "release_notes": "1、修复了传统标题的标点符号问题",
   "mandatory": false
 }
