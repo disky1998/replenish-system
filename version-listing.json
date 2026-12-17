@@ -1,8 +1,8 @@
 {
-  "latest_version": "3.8.6",
-  "version_name": "VER 3.8.6 · 圣诞狂欢双引擎版",
-  "update_time": "2026-12-16",
-  "new_version_url": "https://share.gemini.google/SnKPQHMT1Kkw",
-  "release_notes": "1、针对圣诞及节庆类产品放宽合规限制，支持完整保留商业圣诞装饰、装饰五角星与节庆氛围文案",
+  "latest_version": "3.8.7",
+  "version_name": "VER 3.8.7 · 圣诞狂欢双引擎版",
+  "update_time": "2026-12-17",
+  "new_version_url": "https://share.gemini.google/SOC5XZ9pLoQo",
+  "release_notes": "1、修复 AI 批量与单条文案优化后新标题（含 7.27 精炼标题与传统长标题）容易丢失套数、尺码及具体适配型号的问题，优先保留原标题中的核心购买规格；\n2、优化品牌保护与 75 字符优先级规则，防止适配机型被泛化或误删。",
   "mandatory": false
 }
