@@ -1,8 +1,8 @@
 {
-  "latest_version": "3.8.7",
-  "version_name": "VER 3.8.7 · 圣诞狂欢双引擎版",
-  "update_time": "2026-12-17",
-  "new_version_url": "https://share.gemini.google/SOC5XZ9pLoQo",
-  "release_notes": "1、修复 AI 批量与单条文案优化后新标题（含 7.27 精炼标题与传统长标题）容易丢失套数、尺码及具体适配型号的问题，优先保留原标题中的核心购买规格；\n2、优化品牌保护与 75 字符优先级规则，防止适配机型被泛化或误删。",
+  "latest_version": "3.8.8",
+  "version_name": "VER 3.8.8 · 圣诞狂欢双引擎版",
+  "update_time": "2026-12-19",
+  "new_version_url": "https://share.gemini.google/dGkSQs8DJVKh",
+  "release_notes": "1、内置图床全面切换为 Cloudflare R2 新图床直传接口，彻底移除旧 ImgBB Key 池并支持自动重试；\n2、修复 AI 高清修复与图片编辑器复制链接时的原文件名透传与重生成缓存未清理问题。",
   "mandatory": false
 }
