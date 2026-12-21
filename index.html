@@ -2649,9 +2649,9 @@ const processInTransitData = (data) => {
                         // 缺少任何必要列则跳过该行
                         if (!statusKey || !skuKey || !storeKey || !purchaseQtyKey) return;
 
-                        // 逻辑 1：状态过滤保留「待签收」、「已签收」以及「部分核对」
+                        // 逻辑 1：状态过滤保留「待签收」、「已签收」、「部分核对」以及「数量异常」
                         const status = String(row[statusKey] || '').trim();
-                        const isStatusValid = status.includes('待签收') || status.includes('已签收') || status.includes('部分核对');
+                        const isStatusValid = status.includes('待签收') || status.includes('已签收') || status.includes('部分核对') || status.includes('数量异常');
                         if (!isStatusValid) return;
 
                         // 逻辑 2：数量计算统一采用「采购数量」-「核对数量」
@@ -2706,7 +2706,7 @@ const processInTransitData = (data) => {
                     if (matchCount > 0) {
                         alert(`本地在途导入完成！\n成功合并匹配 ${matchCount} 条记录，按「采购数量 - 核对数量」合计增加了 ${addedQty} 个在途库存。`);
                     } else {
-                        alert("导入完成，但未能成功叠加。\n请检查：\n1. 状态是否包含「待签收 / 已签收 / 部分核对」\n2. 店铺名列是否带有 KSA 或 UAE\n3. 采购数量减去核对数量是否大于 0\n4. SKU 是否与底表一致");
+                        alert("导入完成，但未能成功叠加。\n请检查：\n1. 状态是否包含「待签收 / 已签收 / 部分核对 / 数量异常」\n2. 店铺名列是否带有 KSA 或 UAE\n3. 采购数量减去核对数量是否大于 0\n4. SKU 是否与底表一致");
                     }
                 };
 
