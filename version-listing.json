@@ -1,8 +1,8 @@
 {
-  "latest_version": "3.8.9",
-  "version_name": "VER 3.8.9 · 圣诞狂欢双引擎版",
-  "update_time": "2026-12-21",
-  "new_version_url": "https://share.gemini.google/cBMc4gTEuaIP",
-  "release_notes": "1、图片上传链接升级为「普通上传链接」与「亚马逊产品图上传链接」双模式，支持 2×5 五列宫格展示；\n2、亚马逊产品图模式支持自动识别文件名排序与主图标记、自由拖拽调序，自动生成 .MAIN 与 .image1~N 排序直链并支持主图/副图/全部一键复制。",
+  "latest_version": "3.9.1",
+  "version_name": "VER 3.9.1 · 圣诞狂欢双引擎版",
+  "update_time": "2026-12-22",
+  "new_version_url": "https://share.gemini.google/ErcnER6oxGPH",
+  "release_notes": "新增了文案多样性",
   "mandatory": false
 }
