@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>智能补货辅助系统 v4.7.2</title>
+    <title>智能补货辅助系统 v4.7.3</title>
     <!-- 引入 Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- 引入 Vue 3 核心库 (内联离线版本，100% 秒开杜绝白屏) -->
@@ -578,12 +578,18 @@ function _i(e,t){const n=ns(e);class s extends xi{constructor(e){super(n,e,t)}}r
                     </div>
                     
                     <div class="flex gap-2 shrink-0 flex-wrap">
-                        <select v-model="batchLogistics" @change="applyBatchLogistics($event)" class="text-sm border-slate-300 rounded-md py-1.5 pl-2 pr-6 border bg-white shadow-sm hover:border-blue-400 cursor-pointer outline-none transition-colors">
+                        <button @click="batchDeleteSelected"
+                                class="text-sm font-medium py-1.5 px-3 rounded-md shadow-sm transition-colors flex items-center gap-1 shrink-0 border"
+                                :class="selectedRowCount > 0 ? 'bg-red-50 hover:bg-red-100 text-red-600 border-red-200 cursor-pointer' : 'bg-slate-50 text-slate-400 border-slate-200 cursor-pointer hover:bg-slate-100'"
+                                :title="selectedRowCount > 0 ? `一键删除已勾选的 ${selectedRowCount} 条商品行` : '请先勾选要删除的商品行'">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                            <span>删除{{ selectedRowCount > 0 ? ` (${selectedRowCount})` : '' }}</span>
+                        </button>
+                        <select v-model="batchLogistics" @change="applyBatchLogistics" class="text-sm border-slate-300 rounded-md py-1.5 pl-2 pr-6 border bg-white shadow-sm hover:border-blue-400 cursor-pointer outline-none transition-colors">
                             <option value="">批量应用空/海运...</option>
                             <option value="空运">全部设为空运</option>
                             <option value="海运">全部设为海运</option>
                             <option value="空海结合">全部设为空海结合</option>
-                            <option value="__DELETE__" class="text-red-600 font-bold">🗑️ 删除选中行</option>
                         </select>
                         <select v-model="batchType" @change="applyBatchType" class="text-sm border-slate-300 rounded-md py-1.5 pl-2 pr-6 border bg-white shadow-sm hover:border-blue-400 cursor-pointer outline-none transition-colors">
                             <option value="">批量应用款式...</option>
@@ -1362,7 +1368,7 @@ function _i(e,t){const n=ns(e);class s extends xi{constructor(e){super(n,e,t)}}r
         const { createApp, ref, computed, watch, onMounted } = Vue;
 
         
-        const CURRENT_VERSION = '4.7.2';
+        const CURRENT_VERSION = '4.7.3';
         const DEFAULT_GITHUB_REPO = 'disky1998/replenish-system';
 
         const compareVersions = (v1, v2) => {
@@ -3742,38 +3748,33 @@ const processInTransitData = (data) => {
                     filteredAndSortedData.value.forEach(item => { item.selected = checked; });
                 };
 
-                const applyBatchLogistics = (e) => {
-                    const action = (e && e.target ? e.target.value : '') || batchLogistics.value;
-                    if (!action) return;
-                    hideAirTooltip(true);
-                    const resetSelect = () => {
-                        batchLogistics.value = '';
-                        if (e && e.target) e.target.value = '';
-                    };
+                const selectedRowCount = computed(() => {
+                    return filteredAndSortedData.value.filter(item => item.selected).length;
+                });
+
+                const batchDeleteSelected = () => {
                     const selectedRows = filteredAndSortedData.value.filter(item => item.selected);
-                    if (action === '__DELETE__') {
-                        if (selectedRows.length === 0) {
-                            resetSelect();
-                            alert('请先勾选需要删除的商品行！');
-                            setTimeout(resetSelect, 0);
-                            return;
-                        }
-                        if (confirm(`确定要一键删除选中的 ${selectedRows.length} 条商品行吗？\n删除后将不再参与计算和导出。`)) {
-                            hideTrendPreview();
-                            hidePreview();
-                            const idsToRemove = new Set(selectedRows.map(item => item.id));
-                            processedData.value = processedData.value.filter(item => !idsToRemove.has(item.id));
-                        }
-                        resetSelect();
-                        setTimeout(resetSelect, 0);
+                    if (selectedRows.length === 0) {
+                        alert('请先勾选需要删除的商品行！');
                         return;
                     }
-                    selectedRows.forEach(item => {
-                        item.logistics = action;
+                    if (confirm(`确定要一键删除选中的 ${selectedRows.length} 条商品行吗？\n删除后将不再参与计算和导出。`)) {
+                        hideAirTooltip(true);
+                        hideTrendPreview();
+                        hidePreview();
+                        const idsToRemove = new Set(selectedRows.map(item => item.id));
+                        processedData.value = processedData.value.filter(item => !idsToRemove.has(item.id));
+                    }
+                };
+
+                const applyBatchLogistics = () => {
+                    if (!batchLogistics.value) return;
+                    hideAirTooltip(true);
+                    filteredAndSortedData.value.filter(item => item.selected).forEach(item => {
+                        item.logistics = batchLogistics.value;
                         item.weightError = false;
                     });
-                    resetSelect();
-                    setTimeout(resetSelect, 0);
+                    batchLogistics.value = '';
                 };
 
                 const applyBatchType = () => {
@@ -4036,7 +4037,7 @@ const exportExcel = () => {
                     sortField, sortOrder, sortByField,
                     processedData, filteredAndSortedData, 
                     currentPage, pageSize, totalPages, paginatedData,
-                    batchLogistics, batchType, applyBatchLogistics, applyBatchType,
+                    batchLogistics, batchType, applyBatchLogistics, applyBatchType, selectedRowCount, batchDeleteSelected,
                     isAllSelected, toggleSelectAll, removeRow,
                     handleSkuFileUpload, handleSkuFileDrop, clearSkuBaseData,
                     handleSalesFileUpload, handleSalesFileDrop, handleInTransitFileUpload, exportExcel,
