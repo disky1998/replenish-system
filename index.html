@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>智能补货辅助系统 v4.7.1</title>
+    <title>智能补货辅助系统 v4.7.2</title>
     <!-- 引入 Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- 引入 Vue 3 核心库 (内联离线版本，100% 秒开杜绝白屏) -->
@@ -578,11 +578,12 @@ function _i(e,t){const n=ns(e);class s extends xi{constructor(e){super(n,e,t)}}r
                     </div>
                     
                     <div class="flex gap-2 shrink-0 flex-wrap">
-                        <select v-model="batchLogistics" @change="applyBatchLogistics" class="text-sm border-slate-300 rounded-md py-1.5 pl-2 pr-6 border bg-white shadow-sm hover:border-blue-400 cursor-pointer outline-none transition-colors">
+                        <select v-model="batchLogistics" @change="applyBatchLogistics($event)" class="text-sm border-slate-300 rounded-md py-1.5 pl-2 pr-6 border bg-white shadow-sm hover:border-blue-400 cursor-pointer outline-none transition-colors">
                             <option value="">批量应用空/海运...</option>
                             <option value="空运">全部设为空运</option>
                             <option value="海运">全部设为海运</option>
                             <option value="空海结合">全部设为空海结合</option>
+                            <option value="__DELETE__" class="text-red-600 font-bold">🗑️ 删除选中行</option>
                         </select>
                         <select v-model="batchType" @change="applyBatchType" class="text-sm border-slate-300 rounded-md py-1.5 pl-2 pr-6 border bg-white shadow-sm hover:border-blue-400 cursor-pointer outline-none transition-colors">
                             <option value="">批量应用款式...</option>
@@ -647,7 +648,17 @@ function _i(e,t){const n=ns(e);class s extends xi{constructor(e){super(n,e,t)}}r
                                         <svg class="w-2.5 h-2.5 text-slate-400 absolute right-0.5 group-hover:text-blue-500 pointer-events-none z-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                                     </div>
                                 </th>
-                                <th class="sticky-header p-1 font-semibold min-w-[4.5rem] align-middle text-center whitespace-nowrap">分类标签</th>
+                                <th v-resizable data-col="category" class="sticky-header p-1 font-semibold text-center min-w-[4.8rem] align-middle relative group whitespace-nowrap">
+                                    <div class="flex items-center justify-center relative w-full h-full cursor-pointer rounded hover:bg-slate-200/50 transition-colors p-0.5">
+                                        <select v-model="filterCategory" class="appearance-none bg-transparent font-semibold text-slate-600 text-[11px] outline-none cursor-pointer w-full text-center text-center-last relative z-10 hover:text-blue-600 transition-colors pr-2">
+                                            <option value="" class="text-slate-700">全部分类</option>
+                                            <option value="__OFF_SEASON__" class="text-rose-600 font-bold">🍂 过季提醒</option>
+                                            <option value="__EMPTY__" class="text-slate-500">无分类标签</option>
+                                            <option v-for="cat in uniqueCategories" :key="cat" :value="cat" class="text-slate-700">{{ cat }}</option>
+                                        </select>
+                                        <svg class="w-2.5 h-2.5 text-slate-400 absolute right-0.5 group-hover:text-blue-500 pointer-events-none z-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                                    </div>
+                                </th>
                                 
                                 <th class="sticky-header p-1 font-semibold text-center min-w-[4.5rem] align-middle relative group whitespace-nowrap">
                                     <div class="flex items-center justify-center relative w-full h-full cursor-pointer rounded hover:bg-slate-200/50 transition-colors p-0.5">
@@ -1351,7 +1362,7 @@ function _i(e,t){const n=ns(e);class s extends xi{constructor(e){super(n,e,t)}}r
         const { createApp, ref, computed, watch, onMounted } = Vue;
 
         
-        const CURRENT_VERSION = '4.7.1';
+        const CURRENT_VERSION = '4.7.2';
         const DEFAULT_GITHUB_REPO = 'disky1998/replenish-system';
 
         const compareVersions = (v1, v2) => {
@@ -1609,6 +1620,7 @@ function _i(e,t){const n=ns(e);class s extends xi{constructor(e){super(n,e,t)}}r
                 const filterLogistics = ref('');
                 const filterItemType = ref('');
                 const filterStatus = ref('');
+                const filterCategory = ref('');
                 const filterNewProduct = ref('');
                 const filterLoss = ref(''); // 售价/亏本筛选状态 (v4.3.7)
 
@@ -2453,7 +2465,7 @@ console.log("=== LOGIN RES DATA ===", JSON.stringify(data));
                 // 参数保存与生效规则：严格只在运营点击【保存参数并生效】按钮后执行本地存储与云端上传
 
 
-                watch([filterCountry, filterLogistics, filterItemType, filterStatus, filterNewProduct,
+                watch([filterCountry, filterLogistics, filterItemType, filterStatus, filterCategory, filterNewProduct,
                     filterLoss, sortField, sortOrder, hideSafe, searchQuery, searchType], () => {
                     currentPage.value = 1;
                     hideAirTooltip(true);
@@ -3641,6 +3653,17 @@ const processInTransitData = (data) => {
                     if (filterLogistics.value) result = result.filter(item => item.logistics === filterLogistics.value);
                     if (filterItemType.value) result = result.filter(item => item.itemType === filterItemType.value);
                     if (filterStatus.value) result = result.filter(item => item.skuStatus === filterStatus.value);
+                    if (filterCategory.value === '__EMPTY__') {
+                        result = result.filter(item => !item.skuCategory || !String(item.skuCategory).trim());
+                    } else if (filterCategory.value === '__OFF_SEASON__') {
+                        result = result.filter(item => Boolean(item.isOffSeason));
+                    } else if (filterCategory.value) {
+                        result = result.filter(item => {
+                            if (!item.skuCategory) return false;
+                            const cats = String(item.skuCategory).split(/[,，;；\s]+/).filter(Boolean);
+                            return cats.includes(filterCategory.value);
+                        });
+                    }
                     if (filterNewProduct.value === 'new') result = result.filter(item => item.isNewProduct);
                     if (filterNewProduct.value === 'old') result = result.filter(item => !item.isNewProduct);
                     if (filterLoss.value === 'loss') {
@@ -3685,6 +3708,16 @@ const processInTransitData = (data) => {
                     return Array.from(statuses).sort();
                 });
 
+                // 获取当前数据中包含的所有分类标签
+                const uniqueCategories = computed(() => {
+                    const cats = new Set();
+                    processedData.value.forEach(item => {
+                        if (!item.skuCategory) return;
+                        String(item.skuCategory).split(/[,，;；\s]+/).filter(Boolean).forEach(c => cats.add(c));
+                    });
+                    return Array.from(cats).sort();
+                });
+
 
                 const totalPages = computed(() => Math.ceil(filteredAndSortedData.value.length / pageSize.value) || 1);
                 
@@ -3709,14 +3742,38 @@ const processInTransitData = (data) => {
                     filteredAndSortedData.value.forEach(item => { item.selected = checked; });
                 };
 
-                const applyBatchLogistics = () => {
-                    if (!batchLogistics.value) return;
+                const applyBatchLogistics = (e) => {
+                    const action = (e && e.target ? e.target.value : '') || batchLogistics.value;
+                    if (!action) return;
                     hideAirTooltip(true);
-                    filteredAndSortedData.value.filter(item => item.selected).forEach(item => {
-                        item.logistics = batchLogistics.value;
+                    const resetSelect = () => {
+                        batchLogistics.value = '';
+                        if (e && e.target) e.target.value = '';
+                    };
+                    const selectedRows = filteredAndSortedData.value.filter(item => item.selected);
+                    if (action === '__DELETE__') {
+                        if (selectedRows.length === 0) {
+                            resetSelect();
+                            alert('请先勾选需要删除的商品行！');
+                            setTimeout(resetSelect, 0);
+                            return;
+                        }
+                        if (confirm(`确定要一键删除选中的 ${selectedRows.length} 条商品行吗？\n删除后将不再参与计算和导出。`)) {
+                            hideTrendPreview();
+                            hidePreview();
+                            const idsToRemove = new Set(selectedRows.map(item => item.id));
+                            processedData.value = processedData.value.filter(item => !idsToRemove.has(item.id));
+                        }
+                        resetSelect();
+                        setTimeout(resetSelect, 0);
+                        return;
+                    }
+                    selectedRows.forEach(item => {
+                        item.logistics = action;
                         item.weightError = false;
                     });
-                    batchLogistics.value = '';
+                    resetSelect();
+                    setTimeout(resetSelect, 0);
                 };
 
                 const applyBatchType = () => {
@@ -3985,6 +4042,7 @@ const exportExcel = () => {
                     handleSalesFileUpload, handleSalesFileDrop, handleInTransitFileUpload, exportExcel,
                     exportFilteredAllExcel, resetSalesData,
                     filterStatus, uniqueStatuses,
+                    filterCategory, uniqueCategories,
                     filterNewProduct,
                     getAmazonUrl,
                     getWarehouseCostTooltip,
