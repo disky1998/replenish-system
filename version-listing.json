@@ -1,8 +1,8 @@
 {
-  "latest_version": "3.9.1",
-  "version_name": "VER 3.9.1 · 圣诞狂欢双引擎版",
-  "update_time": "2026-12-22",
-  "new_version_url": "https://share.gemini.google/ErcnER6oxGPH",
-  "release_notes": "新增了文案多样性",
+  "latest_version": "3.9.2",
+  "version_name": "VER 3.9.2 · 圣诞狂欢双引擎版",
+  "update_time": "2026-12-24",
+  "new_version_url": "https://share.gemini.google/yk9F6oganBDD",
+  "release_notes": "1、修复五点描述优化超出5条及批量AI优化小标题与正文分离的问题；\n2、修复沙盒环境下无法点击清空列表及导出时混入历史记录的问题，新增「清空列表与历史缓存」及「仅导出本次优化结果」。",
   "mandatory": false
 }
