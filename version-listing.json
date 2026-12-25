@@ -1,8 +1,8 @@
 {
-  "latest_version": "3.9.2",
-  "version_name": "VER 3.9.2 · 圣诞狂欢双引擎版",
-  "update_time": "2026-12-24",
-  "new_version_url": "https://share.gemini.google/yk9F6oganBDD",
-  "release_notes": "1、修复五点描述优化超出5条及批量AI优化小标题与正文分离的问题；\n2、修复沙盒环境下无法点击清空列表及导出时混入历史记录的问题，新增「清空列表与历史缓存」及「仅导出本次优化结果」。",
+  "latest_version": "3.9.8",
+  "version_name": "VER 3.9.8 · 喜气羊羊版",
+  "update_time": "2026-12-25",
+  "new_version_url": "https://share.gemini.google/I5ZVJgd5c5Hc",
+  "release_notes": "1、全新升级「2027 暮蓝互动轻量版」视觉与互动舞台（体积瘦身约 60%），移除旧圣诞主题；\n2、AI 图片设计师 → 理解产品「商品主要构成组件」新增手动删除按钮；\n3、优化红丝带版本徽章点击检查更新与长页面滚动自动淡出体验。",
   "mandatory": false
 }
